@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzón de Sugerencias — Biblioteca</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+    .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    h1 { font-size: 20px; color: #333; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    button { background-color: #28a745; color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    button:hover { background-color: #218838; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Buzón de Sugerencias - Biblioteca</h1>
+    <form id="formulario">
+      <label for="nombre">Nombre (opcional):</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana Gómez">
+
+      <label for="categoria">Categoría:</label>
+      <select id="categoria" name="categoria">
+        <option value="Salas de Estudio">Salas de Estudio</option>
+        <option value="Material Bibliográfico">Material Bibliográfico</option>
+        <option value="Atención al Usuario">Atención al Usuario</option>
+        <option value="Otros">Otros</option>
+      </select>
+
+      <label for="mensaje">Mensaje:</label>
+      <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escriba su sugerencia aquí..."></textarea>
+
+      <button type="submit">Enviar Sugerencia</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

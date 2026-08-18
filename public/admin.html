@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración — Sugerencias</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+    .container { max-width: 800px; margin: auto; }
+    .card { background: white; padding: 15px; margin-bottom: 12px; border-radius: 6px; border-left: 5px solid #007bff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .card h3 { margin: 0 0 5px 0; font-size: 16px; color: #007bff; }
+    .card p { margin: 5px 0; color: #333; }
+    .card small { color: #666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Panel de Administración — Sugerencias Recibidas</h1>
+    <div id="lista-sugerencias">Cargando sugerencias...</div>
+  </div>
+
+  <script>
+    async function cargarSugerencias() {
+      try {
+        const respuesta = await fetch('/api/sugerencias');
+        const sugerencias = await respuesta.json();
+        const contenedor = document.getElementById('lista-sugerencias');
+        contenedor.innerHTML = '';
+
+        if (sugerencias.length === 0) {
+          contenedor.innerHTML = '<p>No hay sugerencias registradas aún.</p>';
+          return;
+        }
+
+        sugerencias.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'card';
+          div.innerHTML = `
+            <h3>${s.categoria}</h3>
+            <p>${s.mensaje}</p>
+            <small><strong>Enviado por:</strong> ${s.nombre} | <strong>Fecha:</strong> ${new Date(s.fecha).toLocaleString()}</small>
+          `;
+          contenedor.appendChild(div);
+        });
+      } catch (error) {
+        console.error('Error cargando sugerencias:', error);
+      }
+    }
+
+    cargarSugerencias();
+  </script>
+</body>
+</html>
